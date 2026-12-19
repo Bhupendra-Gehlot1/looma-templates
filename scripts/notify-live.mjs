@@ -90,7 +90,7 @@ for (let attempt = 1; attempt <= attempts; attempt += 1) {
         'x-looma-callback-secret': secret,
       },
       body,
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(90_000),
     });
 
     if (response.ok) {
