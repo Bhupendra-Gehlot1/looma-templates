@@ -1,0 +1,24 @@
+name: page-live
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Notify Looma that the pages are live
+        env:
+          LOOMA_CALLBACK_URL: ${{ vars.LOOMA_CALLBACK_URL }}
+          LOOMA_CALLBACK_SECRET: ${{ secrets.LOOMA_CALLBACK_SECRET }}
+          COMMIT: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/notify-live.mjs
